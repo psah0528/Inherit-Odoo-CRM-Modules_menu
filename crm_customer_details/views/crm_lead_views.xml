@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_crm_lead_form_customer_details" model="ir.ui.view">
+        <field name="name">crm.lead.form.customer.details</field>
+        <field name="model">crm.lead</field> 
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+
+        <field name="arch" type="xml">
+
+            <xpath expr="//notebook/page[last()]" position="after">
+
+                <page string="Customer Details">
+
+                    <group>
+
+                        <field name="customer_name"/>
+
+                        <field name="customer_attachment_ids"
+                               widget="many2many_binary"/>
+                        
+                        <button
+    name="action_preview_customer_details"
+    type="object"
+    string="Preview"
+    class="btn-primary"/>
+
+                    </group>
+
+                </page>
+
+            </xpath>
+
+        </field>
+
+    </record>
+
+</odoo>
